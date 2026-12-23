@@ -1,18 +1,15 @@
 from tkinter import *
 from tkinter import ttk
 def diplay_sales_list():
-    def Submit_Button():
-       pass
+    sa_list = Tk()
+    sa_list.title("Sales List")
 
-    root = Tk()
-    root.title("Sales List")
-
-    heading1 = Label(root, text="Sales List", font=("Arial", 30, "bold"), fg="blue")
+    heading1 = Label(sa_list, text="Sales List", font=("Arial", 30, "bold"), fg="blue")
     heading1.grid(row=0, column=0, pady=10)
 
     mycolumns = ["Sales ID", "Customer Name", "Product Name", "Quantity", "Sales Date"]
 
-    tree1 = ttk.Treeview(root, columns=mycolumns, show="headings", height=5)
+    tree1 = ttk.Treeview(sa_list, columns=mycolumns, show="headings", height=5)
 
     # Create columns
     tree1.column("Sales ID", anchor=CENTER, width=100)
@@ -30,7 +27,7 @@ def diplay_sales_list():
 
     tree1.grid(row=1, column=0, padx=5, pady=5)
 
-    b=Button(root,text="Show Data",command=Submit_Button)
-    b.grid(row=2,column=0)
+    b=Button(sa_list,text="E X I T",command=sa_list.destroy,bg="red")
+    b.grid(row=2,column=0,padx=20,pady=20,sticky="nsew")
 
-    root.mainloop()
+    sa_list.mainloop()

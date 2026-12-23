@@ -1,17 +1,16 @@
 from tkinter import *
 from tkinter import ttk
 def show_product_list():
-    def submit_Button():
-        pass
-    root = Tk()
-    root.title("Product List")
+   
+    pr_list = Tk()
+    pr_list.title("Product List")
 
-    heading1 = Label(root,text="Product List",font=("Arial", 30, "bold"),fg="blue")
+    heading1 = Label(pr_list,text="Product List",font=("Arial", 30, "bold"),fg="blue")
     heading1.grid(row=0, column=0, pady=10)
 
     mycolumns = ["Product ID", "Product Name", "Category", "Price"]
 
-    tree1 = ttk.Treeview(root,columns=mycolumns,show="headings",height=5)
+    tree1 = ttk.Treeview(pr_list,columns=mycolumns,show="headings",height=5)
 
     # Create columns
     tree1.column("Product ID", anchor=CENTER, width=100)
@@ -29,7 +28,7 @@ def show_product_list():
 
     tree1.grid(row=1, column=0, padx=5, pady=5)
 
-    b=Button(root,text="Show Data",command=submit_Button)
-    b.grid(row=2,column=0)
+    b=Button(pr_list,text="E X I T",command=pr_list.destroy,bg="red")
+    b.grid(row=2,column=0,padx=20,pady=20,sticky="nsew")
 
-    root.mainloop()
+    pr_list.mainloop()

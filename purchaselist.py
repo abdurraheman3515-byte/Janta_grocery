@@ -1,17 +1,16 @@
 from tkinter import *
 from tkinter import ttk
 def show_purchase_data():
-    def submit_Button():
-        pass
-    root = Tk()
-    root.title("Purchase List")
+   
+    pu_list = Tk()
+    pu_list.title("Purchase List")
 
-    heading1 = Label(root,text="Purchase List",font=("Arial", 30, "bold"),fg="blue")
+    heading1 = Label(pu_list,text="Purchase List",font=("Arial", 30, "bold"),fg="blue")
     heading1.grid(row=0, column=0, pady=10)
 
     mycolumns = ["Purchase ID", "Supplier Name", "Product Name", "Quantity", "Purchase Date"]
 
-    tree1 = ttk.Treeview(root,columns=mycolumns,show="headings",height=5)
+    tree1 = ttk.Treeview(pu_list,columns=mycolumns,show="headings",height=5)
 
     # Create columns
     tree1.column("Purchase ID", anchor=CENTER, width=100)
@@ -29,7 +28,7 @@ def show_purchase_data():
 
     tree1.grid(row=1, column=0, padx=5, pady=5)
 
-    b=Button(root,text="Show Data",command=submit_Button)
-    b.grid(row=2,column=0)
+    b=Button(pu_list,text="E X I T",command=pu_list.destroy,bg="red")
+    b.grid(row=2,column=0,padx=20,pady=20,sticky="nsew")
 
-    root.mainloop()
+    pu_list.mainloop()
