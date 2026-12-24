@@ -4,7 +4,7 @@ import Supplierlist
 import productEntry
 import productlist
 import purchaseEntry
-import purchaselist
+import stocklist
 import customerEntry
 import customerlist
 import salesEntry
@@ -31,8 +31,8 @@ def Display_product_list():
 def purchase_Entry():
     purchaseEntry.Display_purchase_Entry()
 
-def Display_purchase_list():
-    purchaselist.show_purchase_data()
+def Display_stock_list():
+    stocklist.show_purchase_data()
 
 def customer_Entry():
     customerEntry.Display_customer_Entry()
@@ -46,9 +46,7 @@ def sales_Entry():
 def Display_sales_list():
     saleslist.diplay_sales_list()
 
-def Display_Stock_list():
-    print("Button clicked")                                    
-
+                          
 root.title("Janta Grocery Application")
 
 label = Label(root, text="Janta grocery store", font=("Arial", 35, "bold"))
@@ -69,7 +67,7 @@ button4.grid(row=3, column=1, padx=20, pady=20)
 button5 = Button(root, text="purchase Entry", font=("Arial", 20, "bold"), command=purchase_Entry)
 button5.grid(row=4, column=0, padx=20, pady=20)
 
-button6 = Button(root, text="Purchase list", font=("Arial", 20, "bold"), command=Display_purchase_list)
+button6 = Button(root, text="Stock list", font=("Arial", 20, "bold"), command=Display_stock_list)
 button6.grid(row=4, column=1, padx=20, pady=20)
 
 button7 = Button(root, text="Customer Entry", font=("Arial", 20, "bold"), command=customer_Entry)
@@ -83,9 +81,6 @@ button11.grid(row=6, column=0, padx=20, pady=20)
 
 button12 = Button(root, text="Sales list", font=("Arial", 20, "bold"), command=Display_sales_list)
 button12.grid(row=6, column=1, padx=20, pady=20)
-
-button13 = Button(root, text="Stock list", font=("Arial", 20, "bold"), command=Display_Stock_list)
-button13.grid(row=7, column=0,columnspan=2, padx=20, pady=20)
 
 
 root.mainloop()

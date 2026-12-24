@@ -1,5 +1,5 @@
 from tkinter import *
-from db_script import con
+#from db_script import con
 from tkinter import messagebox
 
 

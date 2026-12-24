@@ -1,5 +1,6 @@
 from tkinter import *
 from tkinter import ttk
+from db_script import con
 def show_product_list():
    
     pr_list = Tk()
@@ -27,6 +28,16 @@ def show_product_list():
 
 
     tree1.grid(row=1, column=0, padx=5, pady=5)
+    cursor1 = con.cursor()
+    q = '''
+    SELECT product_id, product_name, category, price FROM products
+    '''
+    cursor1.execute(q)
+    records = cursor1.fetchall()
+    for l in records:
+        tree1.insert("", END, values=l)
+
+    cursor1.close()
 
     b=Button(pr_list,text="E X I T",command=pr_list.destroy,bg="red")
     b.grid(row=2,column=0,padx=20,pady=20,sticky="nsew")
